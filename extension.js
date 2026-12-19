@@ -41,17 +41,17 @@ export default class LayoutOverModalExtension extends Extension {
             x_align: Clutter.ActorAlign.CENTER,
         });
 
-        const box = new St.BoxLayout({
+        this._box = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        box.add_child(this._shortLabel);
-        box.add_child(this._nameLabel);
+        this._box.add_child(this._shortLabel);
+        this._box.add_child(this._nameLabel);
 
         this._badge = new St.Bin({
             style_class: 'layout-over-modal-badge',
-            child: box,
+            child: this._box,
             reactive: false,
             can_focus: false,
             visible: false,
@@ -133,10 +133,15 @@ export default class LayoutOverModalExtension extends Extension {
             this._watchedChildren = null;
         }
 
+        // Destroy children before their parents, and the badge last.
+        this._shortLabel?.destroy();
+        this._shortLabel = null;
+        this._nameLabel?.destroy();
+        this._nameLabel = null;
+        this._box?.destroy();
+        this._box = null;
         this._badge?.destroy();
         this._badge = null;
-        this._shortLabel = null;
-        this._nameLabel = null;
         this._inputSourceManager = null;
     }
 
