@@ -4,6 +4,8 @@ A small GNOME Shell extension that shows a bright badge with the current keyboar
 
 When GNOME opens a modal dialog, it dims the whole screen and hides the top bar, so there is no way to see which keyboard layout is active while typing a password. This extension keeps a compact `RU` / `US` (or any other layout) badge visible above the dimming layer and updates it live when the layout is switched with `Alt+Shift`.
 
+![Layout Badge Over Modal](screenshot.png)
+
 ## Features
 
 - Shows the current keyboard layout short name and full name (e.g. `RU` / `Russian`).
@@ -21,7 +23,7 @@ GNOME Shell 45–50.
 
 ### From extensions.gnome.org
 
-_Coming soon — the extension is pending review._
+The extension page is available at [extensions.gnome.org/extension/12416/layout-badge-over-modal](https://extensions.gnome.org/extension/12416/layout-badge-over-modal/) (currently awaiting volunteer review).
 
 ### From a release ZIP
 
