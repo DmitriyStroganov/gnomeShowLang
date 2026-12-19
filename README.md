@@ -21,11 +21,13 @@ GNOME Shell 45–50.
 
 ## Installation
 
-### From extensions.gnome.org
-
-The extension page is available at [extensions.gnome.org/extension/12416/layout-badge-over-modal](https://extensions.gnome.org/extension/12416/layout-badge-over-modal/) (currently awaiting volunteer review).
+The extension is distributed through GitHub releases and is not published on extensions.gnome.org.
 
 ### From a release ZIP
+
+Download `layout-over-modal@dmitriystroganov.github.io.shell-extension.zip` from the [latest release](https://github.com/DmitriyStroganov/gnomeShowLang/releases/latest).
+
+Via Extension Manager, choose **Install from archive** and select the ZIP file. Or install it from the command line:
 
 ```bash
 gnome-extensions install --force layout-over-modal@dmitriystroganov.github.io.shell-extension.zip
