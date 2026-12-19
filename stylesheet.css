@@ -1,0 +1,21 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+
+.layout-over-modal-badge {
+  background-color: rgba(12, 16, 26, 0.95);
+  border: 2px solid #7dd3fc;
+  border-radius: 16px;
+  padding: 6px 20px 7px 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.layout-over-modal-short {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.layout-over-modal-name {
+  color: #cfe8ff;
+  font-size: 12px;
+  font-weight: 500;
+}
