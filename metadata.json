@@ -4,5 +4,5 @@
   "description": "Shows a bright badge with the current keyboard layout above GNOME Shell modal dialogs, such as the polkit/sudo password prompt, where the screen is dimmed and no layout indicator is visible. The badge updates live when the layout is switched.",
   "shell-version": ["45", "46", "47", "48", "49", "50"],
   "url": "https://github.com/DmitriyStroganov/gnomeShowLang",
-  "version": 1
+  "version": 2
 }

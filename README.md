@@ -8,6 +8,7 @@ When GNOME opens a modal dialog, it dims the whole screen and hides the top bar,
 
 - Shows the current keyboard layout short name and full name (e.g. `RU` / `Russian`).
 - Appears only while a system modal dialog is actually visible (polkit password prompt, Alt+F2 run dialog, end-session dialog, etc.) and disappears when it closes.
+- Only shown when more than one input source (keyboard layout) is configured in GNOME; with a single layout the badge never appears.
 - Sits above the modal dimming layer and never intercepts mouse or keyboard input.
 - Updates immediately when the layout changes.
 - Works on Wayland and X11, with dark and light Shell themes.
@@ -57,7 +58,7 @@ zip layout-over-modal@dmitriystroganov.github.io.shell-extension.zip \
 
 GNOME Shell's `Main.layoutManager.modalDialogGroup` contains every system modal dialog along with its dimming `Lightbox`. The extension adds its badge directly to `Main.layoutManager.uiGroup`, above `modalDialogGroup`, and watches the `visible` property of every child of `modalDialogGroup`. That is important because some dialogs (`RunDialog`, `EndSessionDialog`) stay in the group as hidden children for the entire session.
 
-The current layout is read from `InputSourceManager` in `ui/status/keyboard.js`.
+The current layout is read from `InputSourceManager` in `ui/status/keyboard.js`. The extension also listens to its `sources-changed` signal and hides the badge whenever only one input source is configured.
 
 ## Limitations
 

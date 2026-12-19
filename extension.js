@@ -69,6 +69,11 @@ export default class LayoutOverModalExtension extends Extension {
             'current-source-changed', () => {
                 this._updateLayout();
             });
+        this._sourcesChangedId = this._inputSourceManager.connect(
+            'sources-changed', () => {
+                this._updateLayout();
+                this._queueSync();
+            });
 
         // modalDialogGroup keeps some hidden persistent dialogs around
         // (RunDialog, EndSessionDialog), so watch children's visibility
@@ -103,6 +108,10 @@ export default class LayoutOverModalExtension extends Extension {
         if (this._sourceChangedId) {
             this._inputSourceManager.disconnect(this._sourceChangedId);
             this._sourceChangedId = 0;
+        }
+        if (this._sourcesChangedId) {
+            this._inputSourceManager.disconnect(this._sourcesChangedId);
+            this._sourcesChangedId = 0;
         }
         if (this._modalAddedId) {
             Main.layoutManager.modalDialogGroup.disconnect(this._modalAddedId);
@@ -196,19 +205,24 @@ export default class LayoutOverModalExtension extends Extension {
         return group.get_children().some(child => child.visible);
     }
 
+    _hasMultipleLayouts() {
+        const sources = this._inputSourceManager?.inputSources;
+        return sources ? Object.keys(sources).length > 1 : false;
+    }
+
     _syncVisibility() {
         if (!this._badge)
             return;
 
-        const hasModal = this._hasVisibleModal();
+        const show = this._hasMultipleLayouts() && this._hasVisibleModal();
 
-        if (hasModal) {
+        if (show) {
             this._updateLayout();
             // Keep the badge on top whenever a modal is shown.
             Main.layoutManager.uiGroup.set_child_above_sibling(this._badge, null);
             this._updatePosition();
         }
 
-        this._badge.visible = hasModal;
+        this._badge.visible = show;
     }
 }
